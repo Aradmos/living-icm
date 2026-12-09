@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Living ICM</title>
+<meta name="claude:search" content="Home page of Living ICM, a prototype website that keeps the evidence behind orthopaedic infection consensus answers continuously updated. It lists consensus questions with their live or planned status, links to each question's living meta-analysis, and explains the weekly update loop, re-vote triggers and versioning. Resembles a living systematic review portal or living guideline site.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a scientific portal colleagues will cite
+   IDEA a guideline index card catalogue, each question a card with a version stamp
+   PICTURE the question index: live question with its current estimate and trend, planned ones queued
+   COLOUR white, ink #10131a, prussian #0b4f8a leads, carmine #c1121f for pending
+   TYPE Literata display + text
+   LAYOUT laptop: title band, index full width, loop as a row of steps; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8eaf0);--mut:light-dark(#4a5160,#a3aab8);--line:light-dark(#d9dde5,#2a303b);--pr:light-dark(#0b4f8a,#7fb2e6);--prs:light-dark(#e8f0f8,#142233);--car:light-dark(#c1121f,#ff7a83);--cars:light-dark(#fbeaeb,#2c1517);--panel:light-dark(#f6f7f9,#161a21)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Literata,Georgia,serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--pr);color:#fff;padding-block:10px;font-size:14px}
+.top .wrap{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between}
+.top a{color:#fff}
+nav a{margin-left:16px}
+nav a:first-child{margin-left:0}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px}
+h2{font-size:clamp(22px,2.4vw,28px);line-height:1.15;margin:0 0 12px;font-weight:600}
+h3{font-size:18px;margin:0 0 4px;line-height:1.3}
+p{margin:0 0 12px;max-width:70ch}
+a{color:var(--pr)}
+.mut{color:var(--mut)}
+.small{font-size:14px}
+.lead{font-size:19px;max-width:60ch}
+.note{border-left:4px solid var(--car);background:var(--cars);padding:10px 14px;font-size:14px;border-radius:0 6px 6px 0;max-width:70ch}
+.idx{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));margin-top:18px}
+.q{border:1px solid var(--line);border-radius:6px;padding:16px 18px;display:flex;flex-direction:column;gap:8px;background:var(--bg)}
+.q.live{border:2px solid var(--pr);background:var(--prs);grid-column:span 2}
+.q .id{font-size:13px;color:var(--mut)}
+.badge{display:inline-block;font-size:13px;font-weight:600;border-radius:4px;padding:1px 8px}
+.b-live{background:var(--pr);color:#fff}
+.b-plan{background:var(--panel);color:var(--mut);border:1px solid var(--line)}
+.est{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:baseline}
+.est .v{font-size:34px;font-weight:700;letter-spacing:-.02em;color:var(--pr);white-space:nowrap}
+.spark{height:46px;width:100%;max-width:340px}
+.loop{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;counter-reset:s;margin-top:16px}
+.step{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:12px 14px;font-size:15px}
+.step b{display:block;color:var(--pr)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px}
+ul{padding-left:20px;margin:6px 0 0}
+li{margin-bottom:6px}
+footer{font-size:14px;color:var(--mut)}
+@media(max-width:700px){.q.live{grid-column:auto}}
+</style>
+</head>
+<body>
+
+
+<div class="top band"><div class="wrap"><b>Living ICM</b><nav><a href="#questions">Questions</a><a href="#how">How it works</a><a href="#about">About</a></nav></div></div>
+
+<section class="band"><div class="wrap">
+  <h1>Living ICM</h1>
+  <p class="lead">The evidence behind the International Consensus Meeting answers on orthopaedic infection, kept current. Each question has a living meta-analysis that is re-run when new studies appear, with every version dated and citable.</p>
+  <p class="note"><b>Independent prototype.</b> Not affiliated with or endorsed by the International Consensus Meeting. Estimates are AI-extracted and awaiting reviewer verification; not clinical guidance.</p>
+
+  <div id="questions" class="idx">
+    <a class="q live" href="g36-vancomycin-powder.html" style="text-decoration:none;color:inherit">
+      <span class="id">ICM 2025 · G36, narrowed to primary hip &amp; knee <span class="badge b-live">Live · v0.1</span></span>
+      <h3>Does vancomycin powder in the wound reduce PJI?</h3>
+      <div class="est"><span class="v">RR 0.49</span><span class="small">95% CI 0.28–0.88 · 15 studies · 20,112 patients<br><span class="mut">Updated 9 Dec 2026 · RCTs inconclusive · benefit shrinking over time</span></span></div>
+      <svg class="spark" viewBox="0 0 340 46" preserveAspectRatio="none" aria-label="Pooled risk ratio by year, 2018 to 2026">
+        <line x1="0" x2="340" y1="6" y2="6" stroke="var(--line)" stroke-dasharray="3 3"/>
+        <polyline id="sp" fill="none" stroke="var(--pr)" stroke-width="2.5"/>
+      </svg>
+      <span class="small" style="color:var(--pr)">Open the evidence profile →</span>
+    </a>
+    <div class="q"><span class="id">ICM 2025 · G78 <span class="badge b-plan">Planned</span></span><h3>Can oral antimicrobials treat implant-associated infection?</h3><span class="small mut">Next in queue: active trial area.</span></div>
+    <div class="q"><span class="id">ICM 2025 · HK83 <span class="badge b-plan">Planned</span></span><h3>Is there a role for extended oral antibiotic prophylaxis in high-risk primary arthroplasty?</h3></div>
+    <div class="q"><span class="id">ICM 2025 · G14 <span class="badge b-plan">Planned</span></span><h3>Is preoperative anaemia a risk factor for SSI/PJI?</h3></div>
+  </div>
+</div></section>
+
+<section id="how" class="band" style="background:var(--panel)"><div class="wrap">
+  <h2>How a question stays alive</h2>
+  <p>Each week, for every live question:</p>
+  <div class="loop">
+    <div class="step"><b>1. Search</b>Saved PubMed/Embase query per question.</div>
+    <div class="step"><b>2. Screen</b>AI title/abstract screening, human spot-check.</div>
+    <div class="step"><b>3. Extract</b>AI extraction; a reviewer verifies every new study.</div>
+    <div class="step"><b>4. Integrity</b>Retraction, correction and data red-flag screen.</div>
+    <div class="step"><b>5. Re-pool</b>Random-effects and Bayesian meta-analysis by design.</div>
+    <div class="step"><b>6. Publish</b>New version, changelog and DOI.</div>
+  </div>
+  <div class="cols" style="margin-top:28px">
+    <div>
+      <h3>When the workgroup is asked to re-vote</h3>
+      <ul class="small">
+        <li>The pooled estimate or its 95% interval crosses no effect.</li>
+        <li>The certainty of evidence changes grade.</li>
+        <li>A new randomized trial larger than all previous trials combined is added.</li>
+        <li>An included study is retracted or corrected in a way that changes the result.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Versions and citation</h3>
+      <p class="small">Every update is a dated version with a changelog. Cite the version you used, for example: Living ICM, G36 vancomycin powder, v0.1 (9 Dec 2026). Version DOIs will be issued at launch.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="about" class="band"><div class="wrap cols">
+  <div>
+    <h2>Why</h2>
+    <p>Consensus answers are fixed at each meeting while the evidence keeps moving. Between ICM 2018 and ICM 2025, about one in five recommendations changed. A living evidence layer shows those shifts as they happen and tells the workgroups when a question needs another look.</p>
+  </div>
+  <div>
+    <h2>Status</h2>
+    <p class="small">First build: one live question (pilot), three queued. Search limited to PubMed; risk-of-bias and GRADE assessment not yet added. Feedback and corrections are welcome from authors and workgroup members.</p>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">Living ICM · first build, December 2026 · independent prototype, not affiliated with or endorsed by the ICM.</div></footer>
+
+<script>
+{
+const cum=[0.121,0.355,0.380,0.337,0.482,0.460,0.494];
+const W=340,H=46,lo=Math.log(0.1),hi=Math.log(1);
+const y=v=>6+(hi-Math.log(v))/(hi-lo)*(H-12);
+document.getElementById('sp').setAttribute('points',cum.map((v,i)=>`${(i/(cum.length-1)*(W-4)+2).toFixed(1)},${y(v).toFixed(1)}`).join(' '));
+}
+</script>
+
+</body>
+</html>
